@@ -5,10 +5,12 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'scripts/build-ffmpeg-android.sh'
       - '.github/workflows/android-debug-apk.yml'
   pull_request:
     paths:
       - 'android/**'
+      - 'scripts/build-ffmpeg-android.sh'
       - '.github/workflows/android-debug-apk.yml'
 
 permissions:
@@ -17,7 +19,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -37,10 +39,19 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: platform-tools
+          packages: |
+            platform-tools
+            ndk;27.2.12479018
+            cmake;3.22.1
 
       - name: Install Android platform
-        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Build pinned FFmpeg for Android
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_SDK_ROOT/ndk/27.2.12479018"
+          bash scripts/build-ffmpeg-android.sh arm64-v8a
+          bash scripts/build-ffmpeg-android.sh x86_64
 
       - name: Build debug APK
         working-directory: android
