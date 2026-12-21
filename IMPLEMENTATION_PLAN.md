@@ -32,8 +32,8 @@ The current native vertical slice adds SAF single-file selection, SAF output sel
 ## Milestone status
 
 - [ ] 1. Native Android scaffold (cloud debug APK built; native app features remain incomplete)
-- [ ] 2. Native engine foundation (JNI and pinned source build implemented; cloud verification pending)
-- [ ] 3. Single-file conversion (SAF UI and conversion path implemented; cloud and real-file verification pending)
+- [ ] 2. Native engine foundation (pinned FFmpeg 9.1 source cross-build and APK link pass in GitHub Actions for ARM64/x86_64; Android device runtime verification pending)
+- [ ] 3. Single-file conversion (SAF path and JNI libav pipeline implemented; host real-audio smoke tests pass; Android device and SAF integration verification pending)
 - [ ] 4. Batch and folders
 - [ ] 5. Metadata
 - [ ] 6. Persistent processing
