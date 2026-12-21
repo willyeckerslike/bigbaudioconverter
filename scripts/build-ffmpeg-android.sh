@@ -39,6 +39,8 @@ cd "$SOURCE"
   --strip="$TOOLCHAIN/llvm-strip" \
   --enable-cross-compile \
   --enable-pic \
+  --extra-cflags=-fPIC \
+  --extra-ldflags=-fPIC \
   --disable-shared \
   --enable-static \
   --disable-gpl \
